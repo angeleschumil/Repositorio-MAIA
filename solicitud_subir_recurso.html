@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Solicitudes de recursos · Repositorio Académico</title>
+  <meta name="description" content="Envía propuestas de recursos al repositorio y consulta su estado: aprobado, en proceso o requiere mejoras." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow" id="sol-eyebrow">Solicitudes</span>
+          <h1 id="sol-titulo">Proponer un recurso</h1>
+          <p id="sol-intro">Envía materiales para que la administración los revise y publique en el repositorio.</p>
+        </div>
+      </div>
+
+      <div class="kpis" id="sol-kpis"></div>
+
+      <!-- ============ VISTA EDUCADOR ============ -->
+      <section id="vista-educador" hidden>
+        <div class="grid-2">
+          <div class="panel sticky">
+            <div class="panel-head"><div><h2 id="form-sol-titulo">Nueva propuesta</h2><p id="form-sol-sub">Completa la información del recurso.</p></div></div>
+            <form class="form" id="form-solicitud" novalidate>
+              <div class="field">
+                <label for="s-titulo">Título <span class="req">*</span></label>
+                <input class="input" id="s-titulo" maxlength="120" required />
+              </div>
+              <div class="field">
+                <label for="s-desc">Descripción <span class="req">*</span></label>
+                <textarea class="textarea" id="s-desc" maxlength="600" required></textarea>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="s-grado">Grado <span class="req">*</span></label>
+                  <select class="select" id="s-grado" required></select>
+                </div>
+                <div class="field">
+                  <label for="s-curso">Curso <span class="req">*</span></label>
+                  <select class="select" id="s-curso" required></select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="s-tema">Tema <span class="req">*</span></label>
+                  <input class="input" id="s-tema" maxlength="80" required />
+                </div>
+                <div class="field">
+                  <label for="s-formato">Formato <span class="req">*</span></label>
+                  <select class="select" id="s-formato" required></select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="s-url">Enlace al material <span class="req">*</span></label>
+                <input class="input" id="s-url" type="url" placeholder="https://drive.google.com/…" required />
+              </div>
+              <div class="field">
+                <label for="s-just">¿Por qué es útil? </label>
+                <textarea class="textarea" id="s-just" maxlength="400" placeholder="Necesidad que atiende, cómo lo has usado…"></textarea>
+              </div>
+              <p class="error-text" id="s-error" role="alert"></p>
+              <div class="btn-row">
+                <button class="btn btn-primary" type="submit" id="btn-enviar-sol">Enviar propuesta</button>
+                <button class="btn btn-ghost" type="button" id="btn-cancelar-edicion" hidden>Cancelar edición</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>Mis solicitudes</h2><p>Consulta el estado de cada propuesta.</p></div>
+              <select class="select" id="mis-filtro" style="width:auto">
+                <option value="">Todos los estados</option>
+                <option value="en_proceso">En proceso</option>
+                <option value="aprobado">Aprobado</option>
+                <option value="mejoras">Requiere mejoras</option>
+              </select>
+            </div>
+            <div class="list" id="lista-mis"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ VISTA ADMIN ============ -->
+      <section id="vista-admin" hidden>
+        <div class="tabs" role="tablist" id="estado-tabs" aria-label="Filtrar por estado">
+          <button class="tab" role="tab" data-estado="en_proceso" aria-selected="true">En proceso</button>
+          <button class="tab" role="tab" data-estado="mejoras" aria-selected="false">Requiere mejoras</button>
+          <button class="tab" role="tab" data-estado="aprobado" aria-selected="false">Aprobadas</button>
+          <button class="tab" role="tab" data-estado="" aria-selected="false">Todas</button>
+        </div>
+        <div class="panel">
+          <div class="list" id="lista-admin"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal de revisión (admin) -->
+  <div class="modal" id="modal-revisar" hidden role="dialog" aria-modal="true" aria-labelledby="rev-titulo">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <span id="rev-estado"></span>
+          <h2 id="rev-titulo"></h2>
+        </div>
+        <button class="modal-close" type="button" data-close-modal="modal-revisar" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="rev-desc" class="muted"></p>
+        <dl class="detail-grid" id="rev-meta"></dl>
+        <p id="rev-just"></p>
+        <a id="rev-url" class="btn btn-outline btn-sm" target="_blank" rel="noopener">Revisar material</a>
+        <div class="field mt-1">
+          <label for="rev-obs">Observaciones para quien envía</label>
+          <textarea class="textarea" id="rev-obs" maxlength="500" placeholder="Obligatorio si solicitas mejoras"></textarea>
+        </div>
+        <p class="error-text" id="rev-error" role="alert"></p>
+        <div class="btn-row">
+          <button class="btn btn-primary" type="button" data-accion="aprobado">Aprobar y publicar</button>
+          <button class="btn btn-danger" type="button" data-accion="mejoras">Solicitar mejoras</button>
+          <button class="btn btn-ghost" type="button" data-accion="en_proceso">Mantener en proceso</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">Repositorio Académico · Solicitudes</footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/solicitudes.js"></script>
+</body>
+</html>

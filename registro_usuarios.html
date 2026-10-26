@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registro de usuarios · Repositorio Académico</title>
+  <meta name="description" content="Registro y gestión de usuarios afiliados al repositorio académico." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Administración</span>
+          <h1>Registro de usuarios afiliados</h1>
+          <p>Da de alta a educadores y personal administrativo. Comparte con cada persona su correo y contraseña temporal.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel sticky">
+          <div class="panel-head"><div><h2>Nuevo usuario</h2></div></div>
+          <form class="form" id="form-usuario" novalidate>
+            <div class="field">
+              <label for="u-nombre">Nombre completo <span class="req">*</span></label>
+              <input class="input" id="u-nombre" maxlength="100" autocomplete="off" required />
+            </div>
+            <div class="field">
+              <label for="u-correo">Correo electrónico <span class="req">*</span></label>
+              <input class="input" id="u-correo" type="email" maxlength="120" autocomplete="off" required />
+            </div>
+            <div class="field">
+              <label for="u-rol">Rol <span class="req">*</span></label>
+              <select class="select" id="u-rol">
+                <option value="educador">Educador/a</option>
+                <option value="admin">Administrador/a</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="u-pass">Contraseña temporal <span class="req">*</span></label>
+              <div class="btn-row" style="flex-wrap:nowrap">
+                <input class="input" id="u-pass" minlength="6" maxlength="40" required />
+                <button type="button" class="btn btn-outline btn-sm" id="btn-generar">Generar</button>
+              </div>
+              <span class="hint">Mínimo 6 caracteres.</span>
+            </div>
+            <p class="error-text" id="u-error" role="alert"></p>
+            <button class="btn btn-primary btn-block" type="submit">Registrar usuario</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>Usuarios registrados</h2><p id="u-total"></p></div>
+            <div class="btn-row">
+              <select class="select" id="u-filtro-rol" style="width:auto">
+                <option value="">Todos los roles</option>
+                <option value="educador">Educadores</option>
+                <option value="admin">Administradores</option>
+              </select>
+              <div class="search" style="min-width:220px">
+                <label for="u-buscar" class="sr-only">Buscar usuario</label>
+                <input class="input" id="u-buscar" type="search" placeholder="Buscar…" style="height:44px" />
+              </div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Usuario</th><th>Rol</th><th>Estado</th><th>Registro</th><th></th></tr></thead>
+              <tbody id="tbl-usuarios"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">Repositorio Académico · Usuarios</footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/usuarios.js"></script>
+</body>
+</html>

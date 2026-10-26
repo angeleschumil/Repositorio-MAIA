@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Panel de administración · Repositorio Académico</title>
+  <meta name="description" content="Gestión de recursos, cursos y reportes de uso del repositorio académico." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Administración</span>
+          <h1>Panel del repositorio</h1>
+          <p>Gestiona los recursos y cursos, y revisa cómo se están usando.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-outline" href="solicitud_subir_recurso.html">Solicitudes <span id="pend-sol"></span></a>
+          <a class="btn btn-secondary" href="historial_reportes.html">Ver historial completo</a>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" id="admin-tabs" aria-label="Secciones del panel">
+        <button class="tab" role="tab" aria-controls="tab-recursos" id="t-recursos">Recursos</button>
+        <button class="tab" role="tab" aria-controls="tab-cursos" id="t-cursos">Cursos</button>
+        <button class="tab" role="tab" aria-controls="tab-reportes" id="t-reportes">Reportes de uso <span class="count" id="count-rep"></span></button>
+      </div>
+
+      <!-- ============ RECURSOS ============ -->
+      <section id="tab-recursos" role="tabpanel" aria-labelledby="t-recursos">
+        <div class="grid-2">
+          <div class="panel sticky">
+            <div class="panel-head"><div><h2>Añadir recurso</h2><p>Se publica de inmediato en el catálogo.</p></div></div>
+            <form class="form" id="form-recurso" novalidate>
+              <div class="field">
+                <label for="r-titulo">Título <span class="req">*</span></label>
+                <input class="input" id="r-titulo" maxlength="120" required />
+              </div>
+              <div class="field">
+                <label for="r-desc">Descripción <span class="req">*</span></label>
+                <textarea class="textarea" id="r-desc" maxlength="600" required></textarea>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="r-grado">Grado <span class="req">*</span></label>
+                  <select class="select" id="r-grado" required></select>
+                </div>
+                <div class="field">
+                  <label for="r-curso">Curso <span class="req">*</span></label>
+                  <select class="select" id="r-curso" required></select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="r-tema">Tema <span class="req">*</span></label>
+                  <input class="input" id="r-tema" maxlength="80" required />
+                </div>
+                <div class="field">
+                  <label for="r-formato">Formato <span class="req">*</span></label>
+                  <select class="select" id="r-formato" required></select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="r-url">Enlace del recurso</label>
+                <input class="input" id="r-url" type="url" placeholder="https://…" />
+              </div>
+              <div class="field">
+                <label for="r-archivo">o adjunta un archivo</label>
+                <input class="input" id="r-archivo" type="file" />
+                <span class="hint">Máximo 1.5 MB (se guarda en el navegador). Para archivos grandes usa un enlace.</span>
+              </div>
+              <p class="error-text" id="r-error" role="alert"></p>
+              <button class="btn btn-primary btn-block" type="submit">Publicar recurso</button>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>Recursos publicados</h2><p id="rec-total"></p></div>
+              <div class="search" style="min-width:240px">
+                <label for="rec-buscar" class="sr-only">Buscar en la tabla</label>
+                <input class="input" id="rec-buscar" type="search" placeholder="Buscar recurso…" style="height:44px" />
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Recurso</th><th>Curso / Grado</th><th>Formato</th><th class="num">♥</th><th class="num">Vistas</th><th></th></tr></thead>
+                <tbody id="tbl-recursos"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CURSOS ============ -->
+      <section id="tab-cursos" role="tabpanel" aria-labelledby="t-cursos" hidden>
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head"><div><h2>Agregar curso</h2><p>Los cursos organizan el catálogo.</p></div></div>
+            <form class="form" id="form-curso" novalidate>
+              <div class="field">
+                <label for="c-nombre">Nombre del curso <span class="req">*</span></label>
+                <input class="input" id="c-nombre" maxlength="80" required />
+              </div>
+              <div class="field">
+                <label for="c-desc">Descripción</label>
+                <textarea class="textarea" id="c-desc" maxlength="300"></textarea>
+              </div>
+              <p class="error-text" id="c-error" role="alert"></p>
+              <button class="btn btn-primary btn-block" type="submit">Agregar curso</button>
+            </form>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><div><h2>Cursos registrados</h2><p id="cur-total"></p></div></div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Curso</th><th class="num">Recursos</th><th>Creado</th><th></th></tr></thead>
+                <tbody id="tbl-cursos"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ REPORTES DE USO ============ -->
+      <section id="tab-reportes" role="tabpanel" aria-labelledby="t-reportes" hidden>
+        <div class="kpis" id="kpis"></div>
+        <div class="split">
+          <div class="panel">
+            <div class="panel-head"><div><h2>Recursos más usados</h2><p>Vistas + aperturas + me gusta + comentarios</p></div></div>
+            <div class="bars" id="top-recursos"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><div><h2>Uso por formato</h2><p>Interacciones registradas por tipo de material</p></div></div>
+            <div class="bars" id="uso-formato"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div><h2>Reportes recibidos</h2><p>Problemas señalados por educadores en los recursos.</p></div>
+            <select class="select" id="rep-filtro" style="width:auto">
+              <option value="">Todos</option>
+              <option value="pendiente" selected>Pendientes</option>
+              <option value="resuelto">Resueltos</option>
+            </select>
+          </div>
+          <div class="list" id="lista-reportes"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer">Repositorio Académico · Panel de administración</footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

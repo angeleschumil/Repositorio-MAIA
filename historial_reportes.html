@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Historial y reportes · Repositorio Académico</title>
+  <meta name="description" content="Consulta el uso de cada recurso y la interacción de los usuarios con filtros por usuario, curso y formato." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Administración</span>
+          <h1>Historial de reportes</h1>
+          <p>Uso y funcionamiento de cada recurso, e interacción de cada usuario. Combina los filtros libremente.</p>
+        </div>
+        <button class="btn btn-secondary" type="button" id="btn-csv">Exportar CSV</button>
+      </div>
+
+      <!-- Filtros combinables -->
+      <section class="panel" aria-label="Filtros">
+        <form class="filter-bar" id="filtros" onsubmit="return false;">
+          <div class="field"><label for="h-usuario">Usuario</label><select class="select" id="h-usuario"></select></div>
+          <div class="field"><label for="h-curso">Curso</label><select class="select" id="h-curso"></select></div>
+          <div class="field"><label for="h-formato">Formato</label><select class="select" id="h-formato"></select></div>
+          <div class="field"><label for="h-tipo">Interacción</label><select class="select" id="h-tipo"></select></div>
+          <div class="field"><label for="h-desde">Desde</label><input class="input" type="date" id="h-desde" /></div>
+          <div class="field"><label for="h-hasta">Hasta</label><input class="input" type="date" id="h-hasta" /></div>
+          <div class="field"><button class="btn btn-ghost" type="button" id="h-limpiar">Limpiar filtros</button></div>
+        </form>
+        <p class="muted mb-0 mt-1" id="h-resumen" aria-live="polite"></p>
+      </section>
+
+      <div class="kpis mt-1" id="h-kpis" style="margin-top:1.5rem"></div>
+
+      <div class="tabs" role="tablist" id="h-tabs" aria-label="Vistas del historial">
+        <button class="tab" role="tab" aria-controls="tab-por-recurso" id="t-rec">Uso por recurso</button>
+        <button class="tab" role="tab" aria-controls="tab-por-usuario" id="t-usr">Interacción por usuario</button>
+        <button class="tab" role="tab" aria-controls="tab-detalle" id="t-det">Historial detallado</button>
+      </div>
+
+      <section id="tab-por-recurso" role="tabpanel" aria-labelledby="t-rec">
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Recurso</th><th>Curso / Grado</th><th>Formato</th><th class="num">Vistas</th><th class="num">Aperturas</th><th class="num">Me gusta</th><th class="num">Comentarios</th><th class="num">Reportes</th><th>Funcionamiento</th><th>Última actividad</th></tr></thead>
+            <tbody id="tbl-rec"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-por-usuario" role="tabpanel" aria-labelledby="t-usr" hidden>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Usuario</th><th>Rol</th><th class="num">Sesiones</th><th class="num">Vistas</th><th class="num">Aperturas</th><th class="num">Me gusta</th><th class="num">Comentarios</th><th class="num">Solicitudes</th><th class="num">Reportes</th><th>Última actividad</th></tr></thead>
+            <tbody id="tbl-usr"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-detalle" role="tabpanel" aria-labelledby="t-det" hidden>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Fecha</th><th>Usuario</th><th>Interacción</th><th>Recurso</th><th>Curso</th><th>Formato</th><th>Detalle</th></tr></thead>
+            <tbody id="tbl-det"></tbody>
+          </table>
+        </div>
+        <div class="btn-row mt-1" style="justify-content:center">
+          <button class="btn btn-outline btn-sm" type="button" id="btn-mas" hidden>Ver más registros</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer">Repositorio Académico · Historial</footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/historial.js"></script>
+</body>
+</html>

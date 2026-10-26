@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Catálogo de recursos · Repositorio Académico</title>
+  <meta name="description" content="Busca, consulta, comenta y valora recursos académicos por grado, curso y tema." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="page">
+    <div class="container">
+      <!-- Identificación del usuario -->
+      <section class="identity" id="identity" aria-label="Usuario identificado"></section>
+
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Catálogo</span>
+          <h1>Recursos académicos</h1>
+          <p>Filtra por grado, curso o formato y busca por título, tema o descripción.</p>
+        </div>
+        <a class="btn btn-outline" href="solicitud_subir_recurso.html" id="link-proponer">Proponer un recurso</a>
+      </div>
+
+      <!-- Buscador y filtros -->
+      <form class="filters" id="filters" role="search" onsubmit="return false;">
+        <div class="search">
+          <label for="q" class="sr-only">Buscar recursos</label>
+          <input class="input" id="q" type="search" placeholder="Buscar por título, tema o descripción…" autocomplete="off" />
+        </div>
+        <div>
+          <label for="f-grado" class="sr-only">Grado</label>
+          <select class="select" id="f-grado"></select>
+        </div>
+        <div>
+          <label for="f-curso" class="sr-only">Curso</label>
+          <select class="select" id="f-curso"></select>
+        </div>
+        <div>
+          <label for="f-formato" class="sr-only">Formato</label>
+          <select class="select" id="f-formato"></select>
+        </div>
+        <div>
+          <label for="f-orden" class="sr-only">Ordenar</label>
+          <select class="select" id="f-orden">
+            <option value="recientes">Más recientes</option>
+            <option value="gustados">Más gustados</option>
+            <option value="vistos">Más vistos</option>
+            <option value="az">Título A–Z</option>
+          </select>
+        </div>
+      </form>
+
+      <div class="results-meta">
+        <span id="results-count"></span>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-clear">Limpiar filtros</button>
+      </div>
+
+      <section class="cards" id="catalog" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <!-- Modal: detalle del recurso con interacción -->
+  <div class="modal" id="modal-recurso" hidden role="dialog" aria-modal="true" aria-labelledby="det-titulo">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <span id="det-formato"></span>
+          <h2 id="det-titulo"></h2>
+        </div>
+        <button class="modal-close" type="button" data-close-modal="modal-recurso" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="det-descripcion" class="muted"></p>
+        <dl class="detail-grid" id="det-meta"></dl>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" id="det-abrir" target="_blank" rel="noopener">Abrir recurso</a>
+          <button class="btn btn-like" type="button" id="det-like" aria-pressed="false"></button>
+          <button class="btn btn-ghost" type="button" id="det-reportar">Reportar un problema</button>
+        </div>
+
+        <h3 class="section-title">Comentarios <span id="det-ncom" class="muted"></span></h3>
+        <div class="comments" id="det-comentarios"></div>
+
+        <form id="form-comentario" class="form">
+          <div class="field">
+            <label for="comentario">Escribe un comentario</label>
+            <textarea class="textarea" id="comentario" maxlength="500" placeholder="Comparte cómo usaste el recurso o sugerencias de mejora…" required></textarea>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-secondary">Publicar comentario</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: reportar problema -->
+  <div class="modal" id="modal-reporte" hidden role="dialog" aria-modal="true" aria-labelledby="rep-titulo">
+    <div class="modal-dialog sm">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">Reporte</span>
+          <h2 id="rep-titulo">Reportar un problema</h2>
+        </div>
+        <button class="modal-close" type="button" data-close-modal="modal-reporte" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-reporte" class="form">
+          <div class="field">
+            <label for="rep-motivo">Motivo</label>
+            <select class="select" id="rep-motivo" required>
+              <option value="Enlace roto">Enlace roto o archivo no disponible</option>
+              <option value="Contenido con errores">Contenido con errores</option>
+              <option value="Grado o curso incorrecto">Grado o curso incorrecto</option>
+              <option value="Contenido inadecuado">Contenido inadecuado</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rep-detalle">Detalle</label>
+            <textarea class="textarea" id="rep-detalle" maxlength="400" placeholder="Describe brevemente el problema"></textarea>
+          </div>
+          <button type="submit" class="btn btn-secondary btn-block">Enviar reporte a la administración</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">Repositorio Académico · Datos guardados en este navegador</footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/recurso.js"></script>
+</body>
+</html>

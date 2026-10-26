@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Iniciar sesión · Repositorio Académico</title>
+  <meta name="description" content="Acceso al repositorio de recursos académicos de la ONG para educadores y administración." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="login-page">
+    <aside class="login-art" aria-hidden="true">
+      <div>
+        <div class="brand-stripe"></div>
+        <h2>Recursos que abren caminos para cada estudiante.</h2>
+        <p>Un solo lugar para encontrar, compartir y mejorar materiales académicos por grado, curso y tema.</p>
+      </div>
+    </aside>
+
+    <main class="login-main">
+      <div class="login-card">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="brand-text"><strong>Repositorio</strong><small>Académico · ONG</small></span>
+        </a>
+
+        <h1>Bienvenida, bienvenido</h1>
+        <p>Ingresa con el correo registrado por la administración.</p>
+
+        <form id="login-form" class="form" novalidate>
+          <fieldset class="role-switch" style="border:0;padding:0;">
+            <legend class="sr-only">Tipo de acceso</legend>
+            <label>
+              <input type="radio" name="rol" value="educador" checked />
+              <strong>Educador/a</strong>
+              <small>Catálogo y solicitudes</small>
+            </label>
+            <label>
+              <input type="radio" name="rol" value="admin" />
+              <strong>Administración</strong>
+              <small>Gestión y reportes</small>
+            </label>
+          </fieldset>
+
+          <div class="field">
+            <label for="correo">Correo electrónico</label>
+            <input class="input" id="correo" name="correo" type="email" autocomplete="username" placeholder="nombre@ong.org" required />
+          </div>
+          <div class="field">
+            <label for="password">Contraseña</label>
+            <input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required />
+          </div>
+          <p class="error-text" id="login-error" role="alert"></p>
+          <button type="submit" class="btn btn-primary btn-block">Ingresar</button>
+        </form>
+
+        <div class="demo-box">
+          <strong>Cuentas de demostración</strong><br />
+          Administración: <code>admin@ong.org</code> / <code>admin123</code>
+          <button type="button" class="link-btn" data-demo="admin">usar</button><br />
+          Educadora: <code>ana.lopez@ong.org</code> / <code>educa123</code>
+          <button type="button" class="link-btn" data-demo="educador">usar</button>
+          <hr class="divider" />
+          <button type="button" class="link-btn" id="btn-reset">Restablecer datos de demostración</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
